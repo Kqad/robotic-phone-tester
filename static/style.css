@@ -1,0 +1,543 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+  overflow-x: auto;
+}
+
+.page {
+  width: 100%;
+  min-width: 1700px;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.topbar p {
+  color: #6b7280;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.status {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.running {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status.paused {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* =========================
+   主布局：左用例 / 中截图 / 右进程 / 底部结果
+   ========================= */
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(500px, 1fr) minmax(560px, 1.08fr) minmax(560px, 1.08fr);
+  grid-template-areas:
+    "case shot progress"
+    "result result result";
+  gap: 16px;
+  align-items: stretch;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.case-panel {
+  grid-area: case;
+  min-height: 1080px;      /* 820 → 1080 */
+}
+
+.screenshot-panel {
+  grid-area: shot;
+  min-height: 1080px;
+}
+
+.progress-panel {
+  grid-area: progress;
+  min-height: 1080px;
+}
+
+.result-panel {
+  grid-area: result;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.current-case {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* =========================
+   表格
+   ========================= */
+
+.case-table-wrap,
+.result-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 9px 8px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+th {
+  text-align: left;
+  background: #f9fafb;
+  color: #4b5563;
+  font-weight: 700;
+}
+
+.check-col {
+  width: 42px;
+  text-align: center;
+}
+
+.no-col {
+  width: 58px;
+  text-align: center;
+}
+
+.run-col {
+  width: 80px;
+  text-align: center;
+}
+
+.pf-col {
+  width: 92px;
+  text-align: center;
+}
+
+.img-col {
+  width: 100px;
+  text-align: center;
+}
+
+.detail-col {
+  width: 110px;
+  text-align: center;
+}
+
+.task-cell {
+  max-width: 360px;
+  word-break: break-all;
+}
+
+.desc-cell {
+  max-width: 440px;
+  color: #374151;
+}
+
+/* =========================
+   输入框与加号按钮
+   ========================= */
+
+.input-inline {
+  display: grid;
+  grid-template-columns: 1fr 36px;
+  gap: 8px;
+  align-items: center;
+}
+
+.case-input,
+.field input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.case-input:focus,
+.field input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.plus-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.plus-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   控制区
+   ========================= */
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  margin-top: 14px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.secondary-row {
+  grid-column: 1 / -1;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 13px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+button.small {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+button.primary {
+  background: #2563eb;
+}
+
+button.warn {
+  background: #f59e0b;
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+/* =========================
+   中间实时截图
+   关键：外层填满，内层按手机竖屏比例显示
+   ========================= */
+
+/* 截图黑框 */
+.image-box {
+  width: 100%;
+  height: 980px;            /* 720 → 980 */
+  background: #111827;
+  border-radius: 12px;
+  margin-top: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* 这里不再让图片横向铺满整个宽框，而是按高度填满；
+   这样手机画面会最大化显示，不会被压成小块 */
+.image-box img {
+  height: 100%;
+  width: auto;
+  max-height: 100%;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+
+/* 没图时的占位 */
+#imagePlaceholder {
+  color: #9ca3af;
+  position: absolute;
+}
+
+.image-name {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+/* =========================
+   右侧简要进程
+   ========================= */
+
+/* 右侧进程框跟着一起长 */
+.progress-box {
+  height: 980px;            /* 720 → 980 */
+  overflow-y: auto;
+  background: #0f172a;
+  color: #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.progress-line {
+  padding: 4px 7px;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid #64748b;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.progress-line.case-title {
+  border-left-color: #60a5fa;
+  color: #dbeafe;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 7px 10px;
+}
+
+.progress-line.step-title {
+  border-left-color: #a78bfa;
+  color: #ede9fe;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.progress-line.warn {
+  border-left-color: #fbbf24;
+  color: #fef3c7;
+}
+
+.progress-line.error {
+  border-left-color: #f87171;
+  color: #fee2e2;
+}
+
+.progress-line.final {
+  border-left-color: #34d399;
+  color: #d1fae5;
+}
+
+.progress-line.muted {
+  color: #cbd5e1;
+}
+
+/* =========================
+   PASS / FAIL
+   ========================= */
+
+.badge {
+  display: inline-block;
+  min-width: 62px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.badge.pending {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge.pass {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge.fail {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* =========================
+   弹窗：详细进程 / 图片预览
+   ========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 99;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(960px, 96vw);
+  max-height: 88vh;
+  overflow: hidden;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-content {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.step-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f9fafb;
+}
+
+.step-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.step-card p {
+  margin: 6px 0;
+  line-height: 1.55;
+  color: #374151;
+}
+
+.empty,
+.muted-text {
+  color: #6b7280;
+}
+
+.image-modal-card {
+  width: min(1100px, 96vw);
+}
+
+.big-image {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #111827;
+}
+
+/* =========================
+   窄屏处理：保持三栏，不折叠，允许横向滚动
+   ========================= */
+
+@media (max-width: 1700px) {
+  body {
+    overflow-x: auto;
+  }
+
+  .page {
+    width: 1700px;
+    min-width: 1700px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(500px, 1fr) minmax(560px, 1.08fr) minmax(560px, 1.08fr);
+    grid-template-areas:
+      "case shot progress"
+      "result result result";
+  }
+}
